@@ -15,7 +15,7 @@ import platform
 import sys
 
 from edr_auditor import __version__
-from edr_auditor.config import load_config
+from edr_auditor.config import ConfigError, load_config
 from edr_auditor.pipeline import collect
 from edr_auditor.modules import run_all, MODULES
 from edr_auditor.report import build_report, write_reports
@@ -245,6 +245,9 @@ def main(argv=None):
     except KeyboardInterrupt:
         print("\ninterrupted")
         return 130
+    except (ConfigError, ValueError, OSError) as exc:
+        print(f"[!] {exc}")
+        return 1
 
 
 if __name__ == "__main__":
